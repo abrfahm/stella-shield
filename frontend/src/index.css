@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.012em;
+}
+
+.map-grid-bg {
+  background-color: #ECEEF1;
+  background-image:
+    linear-gradient(102deg, transparent 48%, #DDE0E5 48.5%, #DDE0E5 50.5%, transparent 51%),
+    linear-gradient(12deg, transparent 46%, #E1E4E9 46.5%, #E1E4E9 48.5%, transparent 49%),
+    linear-gradient(90deg, rgba(255,255,255,0.65) 2px, transparent 2px),
+    linear-gradient(0deg, rgba(255,255,255,0.65) 2px, transparent 2px);
+  background-size: 260px 260px, 220px 220px, 96px 96px, 96px 96px;
+}

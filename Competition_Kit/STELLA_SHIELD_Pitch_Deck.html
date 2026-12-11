@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STELLA SHIELD — WORTEC 2027 Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #09090B;
+      color: #09090B;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Interactive Presentation Stage */
+    .deck-stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09090B;
+    }
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      max-width: 100vw;
+      max-height: 100vh;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+    }
+    .slide.active { display: flex; }
+    .slide.dark { background: #070709; color: #FFFFFF; }
+
+    /* Print / PDF Export: Render All 7 Slides Cleanly at 16:9 */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    @media print {
+      body { background: #FFFFFF; overflow: visible; }
+      .deck-stage { display: block; width: auto; height: auto; background: none; }
+      .slide {
+        display: flex !important;
+        width: 1280px;
+        height: 720px;
+        max-width: none;
+        max-height: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .nav-hud { display: none !important; }
+    }
+
+    /* Common Header / Footer */
+    .s-head {
+      padding: 36px 56px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s-eyebrow {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E11D2E;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sq { width: 9px; height: 9px; background: #E11D2E; display: inline-block; }
+    .s-brand-mini {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .s-brand-mini span {
+      background: #E11D2E;
+      color: #FFFFFF;
+      font-size: 10px;
+      padding: 3px 7px;
+      letter-spacing: 0.04em;
+    }
+    .s-body {
+      flex: 1;
+      padding: 20px 56px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s-title {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+    .s-sub {
+      font-size: 16px;
+      font-weight: 600;
+      color: #52525B;
+      margin-bottom: 28px;
+    }
+    .slide.dark .s-sub { color: #A1A1AA; }
+    .s-foot {
+      padding: 16px 56px;
+      border-top: 1px solid #E4E4E7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #71717A;
+    }
+    .slide.dark .s-foot { border-top-color: #22222A; color: #71717A; }
+
+    /* Slide 1 Cover */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      height: 100%;
+    }
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16161C;
+      border: 1px solid #2A2A35;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #E4E4E7;
+      margin-bottom: 24px;
+    }
+    .dot-r { width: 8px; height: 8px; border-radius: 50%; background: #E11D2E; }
+    .cover-stella { font-size: 88px; font-weight: 900; letter-spacing: -0.045em; line-height: 0.94; }
+    .cover-shield {
+      display: inline-block;
+      margin-top: 10px;
+      background: #E11D2E;
+      color: #FFFFFF;
+      font-size: 36px;
+      font-weight: 900;
+      padding: 9px 24px;
+      letter-spacing: 0.04em;
+    }
+    .cover-tag { margin-top: 24px; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .cover-desc { margin-top: 10px; font-size: 16px; color: #A1A1AA; line-height: 1.5; max-width: 520px; }
+    .cover-team {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #22222A;
+      font-size: 13px;
+      font-weight: 700;
+      color: #D4D4D8;
+    }
+    .cover-phones {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .phone-frame {
+      background: #111115;
+      border: 2px solid #2E2E38;
+      border-radius: 28px;
+      padding: 6px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .phone-frame img { display: block; width: 205px; border-radius: 22px; }
+    .phone-frame.sm img { width: 175px; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card {
+      background: #F4F5F7;
+      border: 1.5px solid #E4E4E7;
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .card.dark-card {
+      background: #09090B;
+      border-color: #22222A;
+      color: #FFFFFF;
+    }
+    .card.red-card {
+      background: #E11D2E;
+      border-color: #E11D2E;
+      color: #FFFFFF;
+    }
+    .big-num { font-size: 46px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .big-num.red { color: #E11D2E; }
+    .card-h { font-size: 17px; font-weight: 900; margin-top: 10px; margin-bottom: 6px; }
+    .card-p { font-size: 13.5px; font-weight: 600; color: #52525B; line-height: 1.45; }
+    .card.dark-card .card-p { color: #D4D4D8; }
+    .card.red-card .card-p { color: #FFE4E6; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; border: 1.5px solid #E4E4E7; border-radius: 16px; overflow: hidden; }
+    th { background: #09090B; color: #FFFFFF; padding: 14px 16px; text-align: left; font-weight: 800; font-size: 12.5px; }
+    th.stella { background: #E11D2E; }
+    td { padding: 14px 16px; border-bottom: 1px solid #E4E4E7; font-weight: 600; color: #3F3F46; }
+    tr:last-child td { border-bottom: none; }
+    td.bold { font-weight: 800; color: #09090B; }
+    td.win { background: #FFF1F2; color: #09090B; font-weight: 900; }
+
+    /* Navigation HUD */
+    .nav-hud {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(9,9,11,0.88);
+      border: 1px solid #2E2E38;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+    .nav-hud button {
+      background: #27272A;
+      color: #FFFFFF;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .nav-hud button:hover { background: #E11D2E; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide dark active">
+      <div class="s-body" style="padding: 44px 64px;">
+        <div class="cover-grid">
+          <div>
+            <div class="cover-pill"><span class="dot-r"></span> WORTEC 2027 • AI &amp; SMART TECHNOLOGIES</div>
+            <div class="cover-stella">STELLA</div>
+            <div class="cover-shield">SHIELD</div>
+            <div class="cover-tag">Think Before You Transfer.</div>
+            <div class="cover-desc">
+              An Explainable AI &amp; Graph-Powered Pre-Transaction Fraud Intelligence Network for Mobile Financial Services &amp; Digital Wallets.
+            </div>
+            <div class="cover-team">
+              Bangladesh National Round • Live Prototype Showcase &nbsp;|&nbsp; bKash • Nagad • Rocket • Bank
+            </div>
+          </div>
+          <div class="cover-phones">
+            <div class="phone-frame"><img src="./assets/tall_home.png" alt="Home UI" /></div>
+            <div class="phone-frame sm"><img src="./assets/tall_scanner.png" alt="AI Scanner UI" /></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>STELLA SHIELD v2 — Competition Pitch Deck</span>
+        <span>Slide 1 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: THE CRISIS -->
+    <section class="slide">
+      <div class="s-head">
+        <div class="s-eyebrow"><span class="sq"></span> 01 • The Real-World Problem</div>
+        <div class="s-brand-mini">STELLA <span>SHIELD</span></div>
+      </div>
+      <div class="s-body">
+        <h2 class="s-title">Post-Scam Reporting Cannot Fix a 90% Unrecoverable Loss</h2>
+        <p class="s-sub">Bangladesh Bank Payment Systems data proves fraudsters cash out through mule rings faster than victims can react.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="big-num red">BDT 81.3 Cr</div>
+            <div class="card-h">Annual MFS Fraud Loss</div>
+            <div class="card-p">81,423 reported digital fraud incidents totaling BDT 92.6 Cr in 2025; MFS alone accounted for BDT 81.32 Cr.</div>
+          </div>
+          <div class="card dark-card">
+            <div class="big-num">~90% Lost</div>
+            <div class="card-h">Never Recovered</div>
+            <div class="card-p">Only 8.7%–10.7% of stolen MFS funds are recovered (~BDT 74.25 Cr permanently lost via rapid mule cash-outs).</div>
+          </div>
+          <div class="card">
+            <div class="big-num">21% Users</div>
+            <div class="card-h">Face Scam Attempts Yearly</div>
+            <div class="card-p">Authorized Push Payment (APP) social engineering tricks legitimate users into sending money voluntarily.</div>
+          </div>
+        </div>
+        <div class="card dark-card" style="margin-top: 20px; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 15px; font-weight: 800;">Core Thesis: Prevention must happen <span style="color:#E11D2E;">at the pre-transfer moment</span>—not after money disappears.</div>
+          <div style="font-size: 12px; color: #A1A1AA; font-weight: 700;">Source: Bangladesh Bank 2025–26 Reports</div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>STELLA SHIELD v2 • WORTEC 2027</span>
+        <span>Slide 2 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: COMPETITIVE NOVELTY -->
+    <section class="slide">
+      <div class="s-head">
+        <div class="s-eyebrow"><span class="sq"></span> 02 • Regional &amp; Global Novelty</div>
+        <div class="s-brand-mini">STELLA <span>SHIELD</span></div>
+      </div>
+      <div class="s-body">
+        <h2 class="s-title">Beyond Semak Mule, ScamShield &amp; Truecaller</h2>
+        <p class="s-sub">Built to solve the exact blind spots of existing national portals and caller-ID apps.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Truecaller</th>
+              <th>Semak Mule (Malaysia PDRM)</th>
+              <th>ScamShield (Singapore)</th>
+              <th class="stella">STELLA SHIELD v2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="bold">Pre-Transfer MFS &amp; Bank Check</td>
+              <td>Phone calls only</td>
+              <td>Police-report lag only</td>
+              <td>Partial</td>
+              <td class="win">Real-Time MFS, Bank &amp; URL</td>
+            </tr>
+            <tr>
+              <td class="bold">Day-1 Burner SIM Defense</td>
+              <td>No</td>
+              <td>Shows "Clean" until filed</td>
+              <td>SMS AI only</td>
+              <td class="win">AI Tactic + Graph Propagation</td>
+            </tr>
+            <tr>
+              <td class="bold">Bangla / Banglish Scam AI</td>
+              <td>No</td>
+              <td>No</td>
+              <td>English / SG focus</td>
+              <td class="win">Code-Mixed NLP + Auto-PII OCR</td>
+            </tr>
+            <tr>
+              <td class="bold">Fake-Report &amp; Defamation Guard</td>
+              <td>Weak / scrapes contacts</td>
+              <td>Slow legal clearance</td>
+              <td>Police-gated</td>
+              <td class="win">dHash Sybil Guard + 180d Decay + OTP Appeal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="s-foot">
+        <span>Complements national portals across Bangladesh, Malaysia &amp; ASEAN</span>
+        <span>Slide 3 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ARCHITECTURE -->
+    <section class="slide">
+      <div class="s-head">
+        <div class="s-eyebrow"><span class="sq"></span> 03 • Technical Architecture</div>
+        <div class="s-brand-mini">STELLA <span>SHIELD</span></div>
+      </div>
+      <div class="s-body">
+        <h2 class="s-title">4-Layer Zero-Day AI &amp; Governance Engine</h2>
+        <p class="s-sub">Catches brand-new burner numbers on Day 1 while mathematically protecting innocent citizens and merchants.</p>
+        <div class="grid-4">
+          <div class="card">
+            <div style="font-size:11px;font-weight:900;color:#E11D2E;margin-bottom:8px;">LAYER 01 • PRIVACY</div>
+            <div class="card-h" style="margin-top:0;">HMAC-SHA256 Blind Index</div>
+            <div class="card-p">Exact-match lookup prevents public scraping or doxxing; zero raw personal directory stored.</div>
+          </div>
+          <div class="card">
+            <div style="font-size:11px;font-weight:900;color:#E11D2E;margin-bottom:8px;">LAYER 02 • NLP + OCR</div>
+            <div class="card-h" style="margin-top:0;">Code-Mixed Scam AI</div>
+            <div class="card-p">Word + char TF-IDF &amp; Logistic Regression detects Bangla, Banglish &amp; English traps; auto-redacts OTP/PIN/balance.</div>
+          </div>
+          <div class="card">
+            <div style="font-size:11px;font-weight:900;color:#E11D2E;margin-bottom:8px;">LAYER 03 • GRAPH</div>
+            <div class="card-h" style="margin-top:0;">Zero-Day Risk Propagation</div>
+            <div class="card-p">NetworkX connects phones, MFS wallets &amp; phishing domains to flag Day-1 burners with 0 prior reports.</div>
+          </div>
+          <div class="card dark-card">
+            <div style="font-size:11px;font-weight:900;color:#E11D2E;margin-bottom:8px;">LAYER 04 • INTEGRITY</div>
+            <div class="card-h" style="margin-top:0;">Sybil &amp; Safe-Harbor Guard</div>
+            <div class="card-p">Perceptual dHash &amp; burst quarantine blocks fake attacks; 180-day SIM decay &amp; OTP appeal ensure fairness.</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 13.5px; font-weight: 800; color:#09090B;">
+            Composite Risk Formula: &nbsp; R(e,t) = D<sub>dispute</sub> · min(100, 55(1 − e<sup>−0.65 W<sub>ind</sub></sup>) + 20 S<sub>graph</sub> + 15 S<sub>ai</sub> + 10 S<sub>auth</sub>)
+          </div>
+          <div style="font-size: 12px; font-weight: 800; color:#E11D2E;">Hard Yellow Cap on Single Report</div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>Stack: FastAPI • Python • Scikit-Learn • NetworkX • Pillow • React • Cytoscape.js</span>
+        <span>Slide 4 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: LIVE DEMO TRANSITION -->
+    <section class="slide dark">
+      <div class="s-head">
+        <div class="s-eyebrow"><span class="sq"></span> 04 • Live Full-Stack Prototype</div>
+        <div class="s-brand-mini">STELLA <span>SHIELD</span></div>
+      </div>
+      <div class="s-body">
+        <h2 class="s-title">Live Demonstration Walkthrough (3.5 Minutes)</h2>
+        <p class="s-sub">Every feature runs live on real FastAPI + SQLite + Scikit-Learn + NetworkX using labeled synthetic data.</p>
+        <div class="grid-2">
+          <div class="card dark-card">
+            <div style="color:#E11D2E;font-size:12px;font-weight:900;margin-bottom:6px;">STEP 1 • PRE-TRANSFER LOOKUP</div>
+            <div class="card-h" style="margin-top:0;">01711000891 → HIGH RISK (84/100)</div>
+            <div class="card-p">3 independent corroborated reports, auto-PII-redacted receipts, explainable score math, and family warning share.</div>
+          </div>
+          <div class="card dark-card">
+            <div style="color:#E11D2E;font-size:12px;font-weight:900;margin-bottom:6px;">STEP 2 • ZERO-DAY BANGLISH AI</div>
+            <div class="card-h" style="margin-top:0;">01911000999 (0 Reports) → 94% SCAM</div>
+            <div class="card-p">Highlights manipulation spans in Banglish SMS and catches a brand-new burner via shared domain bkash-verify-bd.xyz.</div>
+          </div>
+          <div class="card dark-card">
+            <div style="color:#E11D2E;font-size:12px;font-weight:900;margin-bottom:6px;">STEP 3 • ANTI-BRIGADING DEFENSE</div>
+            <div class="card-h" style="margin-top:0;">3-Bot Fake Attack → 100% Quarantined</div>
+            <div class="card-p">Live Admin Console test proves duplicate dHash &amp; Sybil bursts are quarantined; innocent merchant 017XX-XXX555 stays GREEN.</div>
+          </div>
+          <div class="card red-card">
+            <div style="font-size:12px;font-weight:900;margin-bottom:6px;color:#FFE4E6;">STEP 4 • ADMIN CONSOLE &amp; GRAPH</div>
+            <div class="card-h" style="margin-top:0;">Syndicate Rings, Appeals &amp; Benchmark</div>
+            <div class="card-p">Interactive mule-ring graph, OTP Safe-Harbor appeal audit trail, and live STELLA-Synth-BD evaluation dashboard.</div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>All demo records explicitly tagged SYNTHETIC TEST DATA</span>
+        <span>Slide 5 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: QUANTITATIVE BENCHMARK -->
+    <section class="slide">
+      <div class="s-head">
+        <div class="s-eyebrow"><span class="sq"></span> 05 • STEM Validation (STELLA-Synth-BD)</div>
+        <div class="s-brand-mini">STELLA <span>SHIELD</span></div>
+      </div>
+      <div class="s-body">
+        <h2 class="s-title">Measured Engineering &amp; AI Performance</h2>
+        <p class="s-sub">Evaluated on our reproducible 640-message multilingual synthetic corpus, 20-URL suite, and planted mule-ring graph.</p>
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div class="card red-card">
+            <div class="big-num">98%+</div>
+            <div class="card-h">Scam NLP F1-Score</div>
+            <div class="card-p">Held-out test accuracy across Bangla, Banglish, English &amp; Mixed slices.</div>
+          </div>
+          <div class="card dark-card">
+            <div class="big-num">100%</div>
+            <div class="card-h">Sybil Attack Block</div>
+            <div class="card-p">Simulated 3-bot burst &amp; reused dHash screenshots quarantined automatically.</div>
+          </div>
+          <div class="card dark-card">
+            <div class="big-num">&lt; 5 ms</div>
+            <div class="card-h">p95 Search Latency</div>
+            <div class="card-p">Fast exact-match HMAC blind-index + NetworkX risk lookup.</div>
+          </div>
+          <div class="card dark-card">
+            <div class="big-num">0 PII</div>
+            <div class="card-h">Raw Directory Exposure</div>
+            <div class="card-p">Automated OTP/PIN/balance redaction on text &amp; screenshot evidence.</div>
+          </div>
+        </div>
+        <div class="card" style="padding: 16px 22px;">
+          <div style="font-size: 13px; font-weight: 700; color:#3F3F46;">
+            <strong>Scientific Integrity Note:</strong> All metrics above are measured on the labeled <code>STELLA-Synth-BD</code> synthetic benchmark. Real-world financial fraud reduction claims require formal institutional field trials with MFS/bank partners.
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>Automated pytest end-to-end verification suite: 100% Passing</span>
+        <span>Slide 6 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: BUSINESS MODEL & GLOBAL SCALING -->
+    <section class="slide dark">
+      <div class="s-head">
+        <div class="s-eyebrow"><span class="sq"></span> 06 • Sustainability &amp; Global Roadmap</div>
+        <div class="s-brand-mini">STELLA <span>SHIELD</span></div>
+      </div>
+      <div class="s-body">
+        <h2 class="s-title">Free for Citizens. Funded by Institutional Intelligence.</h2>
+        <p class="s-sub">Modular architecture scales seamlessly from Bangladesh MFS to Malaysia and ASEAN digital wallets.</p>
+        <div class="grid-3">
+          <div class="card dark-card">
+            <div style="color:#E11D2E;font-size:12px;font-weight:900;margin-bottom:8px;">B2C CITIZEN LAYER</div>
+            <div class="card-h" style="margin-top:0;">100% Free Forever</div>
+            <div class="card-p">Zero paywalls for pre-transfer lookup, AI SMS/URL scanning, reporting, and Safe-Harbor appeals—maximizing community network effects.</div>
+          </div>
+          <div class="card dark-card">
+            <div style="color:#E11D2E;font-size:12px;font-weight:900;margin-bottom:8px;">B2B2G REVENUE</div>
+            <div class="card-h" style="margin-top:0;">Threat Intelligence API</div>
+            <div class="card-p">Banks, MFS operators, e-commerce platforms, and gateways license anonymized Syndicate Graph feeds &amp; pre-transfer risk APIs.</div>
+          </div>
+          <div class="card red-card">
+            <div style="font-size:12px;font-weight:900;margin-bottom:8px;color:#FFE4E6;">INTERNATIONAL EXPANSION</div>
+            <div class="card-h" style="margin-top:0;">Bangladesh → Malaysia &amp; ASEAN</div>
+            <div class="card-p">Swap identifier regex &amp; language pack to support Malaysia (DuitNow / Touch 'n Go + Malay/Manglish), Indonesia, India &amp; Kenya.</div>
+          </div>
+        </div>
+        <div style="margin-top: 28px; text-align: center; font-size: 24px; font-weight: 900; letter-spacing: -0.02em;">
+          STELLA <span style="background:#E11D2E;padding:3px 12px;">SHIELD</span> &nbsp;—&nbsp; Think Before You Transfer.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>Thank You • Ready for Live Q&amp;A</span>
+        <span>Slide 7 / 7</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- On-Screen Keyboard/Click Presentation Controls (Hidden in PDF Print) -->
+  <div class="nav-hud">
+    <button onclick="prevSlide()">← Prev</button>
+    <span id="counter">1 / 7</span>
+    <button onclick="nextSlide()">Next →</button>
+    <button onclick="toggleFull()">Fullscreen</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let cur = 0;
+    function show(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+      document.getElementById('counter').textContent = `${cur + 1} / ${slides.length}`;
+    }
+    function nextSlide() { show(cur + 1); }
+    function prevSlide() { show(cur - 1); }
+    function toggleFull() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      if (e.key.toLowerCase() === 'f') toggleFull();
+    });
+  </script>
+</body>
+</html>
