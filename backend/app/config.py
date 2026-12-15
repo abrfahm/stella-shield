@@ -2,7 +2,11 @@ from pathlib import Path
 import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+if os.environ.get("VERCEL"):
+    DATA_DIR = Path("/tmp/stella_data")
+else:
+    DATA_DIR = BASE_DIR / "data"
+
 EVIDENCE_DIR = DATA_DIR / "evidence"
 DB_PATH = Path(os.environ.get("STELLA_DB_PATH", str(DATA_DIR / "stella_shield.db")))
 
