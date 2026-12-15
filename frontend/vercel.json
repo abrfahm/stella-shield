@@ -1,8 +1,14 @@
+
+
 {
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://stella-shield-w3vd.vercel.app/:path*"
+      "destination": "https://stella-shield-w3vd.vercel.app/api/:path*"
+    },
+    {
+      "source": "/evidence/:path*",
+      "destination": "https://stella-shield-w3vd.vercel.app/evidence/:path*"
     }
   ]
 }
