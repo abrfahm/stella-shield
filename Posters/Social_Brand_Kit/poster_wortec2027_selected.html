@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1350, initial-scale=1.0" />
+<title>Stella Shield — WORTEC 2027 International Round Selection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #09090B;
+    color: #FFFFFF;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    padding: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle at 85% 18%, rgba(225, 29, 46, 0.28) 0%, transparent 52%),
+                radial-gradient(circle at 12% 85%, rgba(225, 29, 46, 0.16) 0%, transparent 48%),
+                #09090B;
+  }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+  }
+  .top-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(225, 29, 46, 0.16);
+    border: 1.5px solid rgba(225, 29, 46, 0.65);
+    color: #FF5A68;
+    padding: 12px 24px;
+    border-radius: 99px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #E11D2E;
+    box-shadow: 0 0 14px #E11D2E;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+  .brand-mini span {
+    background: #E11D2E;
+    padding: 6px 14px;
+    color: #FFFFFF;
+  }
+
+  .hero {
+    position: relative;
+    z-index: 2;
+    margin-top: 12px;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #A1A1AA;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .headline {
+    font-size: 86px;
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+  .headline .crimson {
+    color: #E11D2E;
+    display: block;
+    margin-top: 8px;
+  }
+  .dest-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    background: #E11D2E;
+    color: #FFFFFF;
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 20px 50px rgba(225, 29, 46, 0.38);
+  }
+
+  .dossier {
+    position: relative;
+    z-index: 2;
+    background: #121216;
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 28px;
+    padding: 40px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .dossier-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid rgba(255,255,255,0.08);
+    padding-bottom: 24px;
+  }
+  .lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .lockup-stella { font-size: 52px; color: #FFFFFF; line-height: 1; }
+  .lockup-shield {
+    font-size: 52px;
+    background: #E11D2E;
+    color: #FFFFFF;
+    padding: 10px 22px;
+    line-height: 1;
+  }
+  .cat-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #E4E4E7;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 10px 18px;
+    border-radius: 10px;
+    letter-spacing: 0.08em;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 22px 26px;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #A1A1AA;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .stat-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+
+  .footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+  }
+  .url-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 800;
+    color: #09090B;
+    background: #FFFFFF;
+    padding: 14px 28px;
+    border-radius: 99px;
+  }
+  .logos {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .logo-pill {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 10px 16px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-pill img {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+
+  <div class="top-bar">
+    <div class="status-pill"><span class="dot"></span>OFFICIAL SELECTION</div>
+    <div class="brand-mini">STELLA <span>SHIELD</span></div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">WORTEC 2027 · WORLD TECHNOVA STEM TVET</div>
+    <div class="headline">
+      SELECTED FOR
+      <span class="crimson">INTERNATIONAL ROUND</span>
+    </div>
+    <div class="dest-badge">✈ KUALA LUMPUR, MALAYSIA · 2027</div>
+  </div>
+
+  <div class="dossier">
+    <div class="dossier-head">
+      <div class="lockup">
+        <span class="lockup-stella">STELLA</span>
+        <span class="lockup-shield">SHIELD</span>
+      </div>
+      <div class="cat-tag">AI &amp; SMART TECH</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">QUALIFICATION</div>
+        <div class="stat-val">Bangladesh National Round Qualifier</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">INTERNATIONAL DATES</div>
+        <div class="stat-val">Jan 28 – Feb 1, 2027</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">MISSION</div>
+        <div class="stat-val">Real-Time MFS Scam Intelligence</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">ORGANIZED BY</div>
+        <div class="stat-val">Robo Tech Valley × MYSO</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="url-pill">stella-shield-fvv4.vercel.app</div>
+    <div class="logos">
+      <div class="logo-pill"><img src="../Dataset_Campaign/logos/bkash.svg" alt="bKash" /></div>
+      <div class="logo-pill"><img src="../Dataset_Campaign/logos/nagad.svg" alt="Nagad" /></div>
+      <div class="logo-pill"><img src="../Dataset_Campaign/logos/rocket.svg" alt="Rocket" /></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
