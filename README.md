@@ -7,6 +7,14 @@ An explainable AI and Graph-Powered Pre-Transaction Fraud Intelligence Network d
 
 ---
 
+## 🏆 WORTEC 2027 — Selected for International Round (Kuala Lumpur, Malaysia)
+
+<p align="center">
+  <img src="Posters/Social_Brand_Kit/poster_wortec2027_selected.png" alt="Stella Shield — Selected for WORTEC 2027 International Round" width="540" />
+</p>
+
+---
+
 ## 1. Quick Start (Run Locally on Laptop & Smartphone)
 
 Start both the **FastAPI Backend** (`http://localhost:8000`) and **Responsive Web & Mobile Super-App + Central Intelligence Dashboard** (`http://localhost:5173`) with one command:
