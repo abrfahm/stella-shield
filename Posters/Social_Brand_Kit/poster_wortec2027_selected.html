@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1350, initial-scale=1.0" />
-<title>Stella Shield — WORTEC 2027 International Round Selection</title>
+<title>Stella Shield — WORTEC 2027 Celebration Poster</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -22,26 +22,59 @@
     position: relative;
     width: 1080px;
     height: 1350px;
-    padding: 58px 64px;
+    padding: 56px 64px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: radial-gradient(circle at 85% 18%, rgba(225, 29, 46, 0.28) 0%, transparent 52%),
-                radial-gradient(circle at 12% 85%, rgba(225, 29, 46, 0.16) 0%, transparent 48%),
-                #09090B;
+    background:
+      radial-gradient(ellipse at 50% -8%, rgba(250, 204, 21, 0.24) 0%, transparent 48%),
+      radial-gradient(circle at 82% 22%, rgba(225, 29, 46, 0.38) 0%, transparent 52%),
+      radial-gradient(circle at 18% 78%, rgba(225, 29, 46, 0.24) 0%, transparent 48%),
+      #09090B;
   }
   .grid {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
     background-size: 64px 64px;
     pointer-events: none;
   }
+  /* Celebratory spotlight rays */
+  .rays {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1200px;
+    height: 700px;
+    background: conic-gradient(
+      from 150deg at 50% 0%,
+      transparent 0deg,
+      rgba(250, 204, 21, 0.08) 12deg,
+      transparent 24deg,
+      rgba(225, 29, 46, 0.10) 38deg,
+      transparent 52deg,
+      rgba(250, 204, 21, 0.07) 68deg,
+      transparent 80deg
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+  /* Confetti SVG overlay */
+  .confetti-layer {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
   .top-bar {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -49,24 +82,18 @@
   .status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    background: rgba(225, 29, 46, 0.16);
-    border: 1.5px solid rgba(225, 29, 46, 0.65);
-    color: #FF5A68;
-    padding: 11px 22px;
+    gap: 10px;
+    background: linear-gradient(90deg, rgba(250,204,21,0.18), rgba(225,29,46,0.22));
+    border: 1.5px solid rgba(250, 204, 21, 0.7);
+    color: #FDE047;
+    padding: 11px 24px;
     border-radius: 99px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 17px;
     font-weight: 800;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #E11D2E;
-    box-shadow: 0 0 14px #E11D2E;
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.22);
   }
   .brand-mini {
     display: inline-flex;
@@ -84,74 +111,82 @@
 
   .hero {
     position: relative;
-    z-index: 2;
+    z-index: 3;
   }
   .eyebrow {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: #A1A1AA;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #FDE047;
     text-transform: uppercase;
     margin-bottom: 12px;
   }
   .headline {
-    font-size: 64px;
+    font-size: 72px;
     font-weight: 900;
-    line-height: 1.02;
+    line-height: 1.0;
     letter-spacing: -0.035em;
     text-transform: uppercase;
   }
-  .headline .crimson {
-    color: #E11D2E;
+  .headline .gold-grad {
+    background: linear-gradient(90deg, #FFFFFF 0%, #FDE047 55%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
   .dest-row {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-top: 18px;
+    gap: 14px;
+    margin-top: 20px;
+    flex-wrap: wrap;
   }
   .dest-badge {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: #E11D2E;
+    background: linear-gradient(135deg, #E11D2E 0%, #B91C1C 100%);
+    border: 1.5px solid rgba(250, 204, 21, 0.55);
     color: #FFFFFF;
-    padding: 12px 24px;
+    padding: 13px 26px;
     border-radius: 12px;
     font-size: 20px;
     font-weight: 900;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    box-shadow: 0 16px 40px rgba(225, 29, 46, 0.35);
+    box-shadow: 0 16px 44px rgba(225, 29, 46, 0.45);
   }
   .cat-tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 16px;
-    font-weight: 700;
-    color: #E4E4E7;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.16);
-    padding: 12px 20px;
+    font-weight: 800;
+    color: #FDE047;
+    background: rgba(250, 204, 21, 0.1);
+    border: 1.5px solid rgba(250, 204, 21, 0.45);
+    padding: 13px 20px;
     border-radius: 12px;
     letter-spacing: 0.08em;
   }
 
-  /* 2-Column Team Showcase */
+  /* 2-Column Team Celebration Cards */
   .team-grid {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
+  .photo-frame {
+    padding: 3px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, #FACC15 0%, #E11D2E 50%, #FACC15 100%);
+    box-shadow: 0 24px 64px rgba(225, 29, 46, 0.28), 0 0 36px rgba(250, 204, 21, 0.14);
+  }
   .photo-card {
     position: relative;
-    height: 410px;
-    border-radius: 24px;
+    height: 400px;
+    border-radius: 23px;
     overflow: hidden;
-    border: 2.5px solid #E11D2E;
-    box-shadow: 0 24px 60px rgba(225, 29, 46, 0.22), 0 16px 36px rgba(0, 0, 0, 0.65);
     background: #141418;
   }
   .photo-card.light-bg {
@@ -166,7 +201,7 @@
   .photo-overlay {
     position: absolute;
     inset: auto 0 0 0;
-    padding: 46px 20px 18px;
+    padding: 46px 18px 18px;
     background: linear-gradient(180deg, transparent 0%, rgba(9,9,11,0.95) 68%);
     text-align: center;
   }
@@ -174,27 +209,27 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 15px;
     font-weight: 800;
-    letter-spacing: 0.11em;
-    color: #FFFFFF;
+    letter-spacing: 0.1em;
+    color: #FDE047;
     text-transform: uppercase;
   }
 
   .dossier {
     position: relative;
-    z-index: 2;
-    background: #121216;
-    border: 2px solid rgba(255,255,255,0.12);
+    z-index: 3;
+    background: rgba(18, 18, 22, 0.92);
+    border: 1.5px solid rgba(250, 204, 21, 0.28);
     border-radius: 24px;
-    padding: 28px 34px;
+    padding: 26px 32px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
   .stat-box {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.09);
     border-radius: 16px;
-    padding: 16px 20px;
+    padding: 15px 20px;
   }
   .stat-label {
     font-family: 'JetBrains Mono', monospace;
@@ -214,7 +249,7 @@
 
   .footer {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -252,50 +287,83 @@
 <body>
 <div class="canvas">
   <div class="grid"></div>
+  <div class="rays"></div>
+
+  <!-- Crisp metallic confetti & sparkles along edges -->
+  <svg class="confetti-layer" viewBox="0 0 1080 1350" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Gold ribbons -->
+    <rect x="65" y="135" width="22" height="8" rx="3" transform="rotate(-28 65 135)" fill="#FACC15" opacity="0.85"/>
+    <rect x="960" y="140" width="24" height="8" rx="3" transform="rotate(32 960 140)" fill="#FACC15" opacity="0.9"/>
+    <rect x="910" y="295" width="20" height="7" rx="3" transform="rotate(-40 910 295)" fill="#FDE047" opacity="0.75"/>
+    <rect x="1005" y="420" width="18" height="7" rx="3" transform="rotate(24 1005 420)" fill="#E11D2E" opacity="0.85"/>
+    <rect x="42" y="445" width="20" height="7" rx="3" transform="rotate(42 42 445)" fill="#E11D2E" opacity="0.8"/>
+    <rect x="820" y="90" width="18" height="6" rx="3" transform="rotate(18 820 90)" fill="#FFFFFF" opacity="0.65"/>
+    <rect x="490" y="74" width="16" height="6" rx="3" transform="rotate(-16 490 74)" fill="#FACC15" opacity="0.8"/>
+    <rect x="35" y="940" width="20" height="7" rx="3" transform="rotate(-35 35 940)" fill="#FACC15" opacity="0.75"/>
+    <rect x="1015" y="970" width="22" height="7" rx="3" transform="rotate(38 1015 970)" fill="#FACC15" opacity="0.8"/>
+    <rect x="980" y="1165" width="18" height="6" rx="3" transform="rotate(-25 980 1165)" fill="#E11D2E" opacity="0.8"/>
+    <rect x="52" y="1180" width="18" height="6" rx="3" transform="rotate(28 52 1180)" fill="#FFFFFF" opacity="0.5"/>
+    <!-- 4-point sparkles -->
+    <path d="M985 215L990 229L1004 234L990 239L985 253L980 239L966 234L980 229Z" fill="#FDE047" opacity="0.9"/>
+    <path d="M52 295L56 306L67 310L56 314L52 325L48 314L37 310L48 306Z" fill="#FDE047" opacity="0.8"/>
+    <path d="M740 165L744 176L755 180L744 184L740 195L736 184L725 180L736 176Z" fill="#FFFFFF" opacity="0.7"/>
+    <path d="M1022 690L1026 700L1036 704L1026 708L1022 718L1018 708L1008 704L1018 700Z" fill="#FACC15" opacity="0.75"/>
+    <path d="M36 710L40 720L50 724L40 728L36 738L32 728L22 724L32 720Z" fill="#FACC15" opacity="0.75"/>
+    <!-- Confetti dots -->
+    <circle cx="885" cy="215" r="5" fill="#E11D2E" opacity="0.85"/>
+    <circle cx="1010" cy="340" r="4" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="48" cy="380" r="4" fill="#FACC15" opacity="0.8"/>
+    <circle cx="620" cy="115" r="4" fill="#E11D2E" opacity="0.8"/>
+    <circle cx="1008" cy="1080" r="5" fill="#FDE047" opacity="0.7"/>
+  </svg>
 
   <div class="top-bar">
-    <div class="status-pill"><span class="dot"></span>OFFICIAL SELECTION</div>
+    <div class="status-pill">🏆 WE DID IT! · OFFICIAL SELECTION</div>
     <div class="brand-mini">STELLA <span>SHIELD</span></div>
   </div>
 
   <div class="hero">
-    <div class="eyebrow">WORTEC 2027 · WORLD TECHNOVA STEM TVET</div>
+    <div class="eyebrow">🎉 WORTEC 2027 · INTERNATIONAL ROUND QUALIFIER</div>
     <div class="headline">
-      SELECTED FOR <span class="crimson">INTERNATIONAL ROUND</span>
+      WE ARE GOING TO <span class="gold-grad">MALAYSIA!</span>
     </div>
     <div class="dest-row">
-      <div class="dest-badge">✈ KUALA LUMPUR, MALAYSIA</div>
+      <div class="dest-badge">✈ KUALA LUMPUR · JAN 28 – FEB 1, 2027</div>
       <div class="cat-tag">AI &amp; SMART TECH</div>
     </div>
   </div>
 
   <div class="team-grid">
-    <div class="photo-card">
-      <img src="assets/founder_photo.jpeg" alt="Founder & Lead Engineer" style="object-position: 50% 20%;" />
-      <div class="photo-overlay">
-        <div class="photo-role">FOUNDER &amp; LEAD ENGINEER</div>
+    <div class="photo-frame">
+      <div class="photo-card">
+        <img src="assets/founder_photo.jpeg" alt="Founder & Lead Engineer" style="object-position: 50% 20%;" />
+        <div class="photo-overlay">
+          <div class="photo-role">FOUNDER &amp; LEAD ENGINEER</div>
+        </div>
       </div>
     </div>
-    <div class="photo-card light-bg">
-      <img src="assets/cofounder_photo.jpg" alt="Co-Founder & Operations Lead" style="object-position: 50% 15%;" />
-      <div class="photo-overlay">
-        <div class="photo-role">CO-FOUNDER &amp; OPERATIONS LEAD</div>
+    <div class="photo-frame">
+      <div class="photo-card light-bg">
+        <img src="assets/cofounder_photo.jpg" alt="Co-Founder & Operations Lead" style="object-position: 50% 15%;" />
+        <div class="photo-overlay">
+          <div class="photo-role">CO-FOUNDER &amp; OPERATIONS LEAD</div>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="dossier">
     <div class="stat-box">
-      <div class="stat-label">QUALIFICATION</div>
-      <div class="stat-val">Bangladesh National Round Qualifier</div>
+      <div class="stat-label">MILESTONE</div>
+      <div class="stat-val">Selected from Bangladesh National Round</div>
     </div>
     <div class="stat-box">
-      <div class="stat-label">INTERNATIONAL DATES</div>
-      <div class="stat-val">Jan 28 – Feb 1, 2027</div>
+      <div class="stat-label">PROJECT</div>
+      <div class="stat-val">STELLA SHIELD — Anti-Scam AI</div>
     </div>
     <div class="stat-box">
-      <div class="stat-label">MISSION</div>
-      <div class="stat-val">Real-Time MFS Scam Intelligence</div>
+      <div class="stat-label">COMPETITION</div>
+      <div class="stat-val">World Technova STEM TVET (WORTEC)</div>
     </div>
     <div class="stat-box">
       <div class="stat-label">ORGANIZED BY</div>
